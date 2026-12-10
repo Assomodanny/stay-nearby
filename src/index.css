@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-500: #3b82f6;
+  --color-brand-600: #2563eb;
+  --color-brand-700: #1d4ed8;
+  --color-accent-500: #f59e0b;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-slate-50 text-slate-800 antialiased;
+}
+
+/* ---------- Map markers ---------- */
+
+/* Your location: a blue dot with a pulsing ring */
+.user-dot {
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #2563eb;
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.5);
+  animation: user-pulse 2s infinite;
+}
+
+@keyframes user-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.5); }
+  70% { box-shadow: 0 0 0 14px rgba(37, 99, 235, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+}
+
+/* Hotels: a teal pin that turns amber when selected */
+.hotel-pin {
+  width: 34px;
+  height: 34px;
+  border-radius: 50% 50% 50% 0;
+  background: #0f766e;
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  transform: rotate(-45deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.hotel-pin::after {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.hotel-pin--selected {
+  background: #f59e0b;
+}
+
+/* Popup text */
+.leaflet-popup-content a.popup-link {
+  color: #1d4ed8;
+  font-weight: 600;
+}
+
+/* ---------- Pin animations ---------- */
+
+.pin-anim {
+  position: relative;
+}
+
+/* Pins fall from above, bounce, then settle. The delay is set per pin. */
+.pin-drop {
+  animation: pin-drop 0.7s cubic-bezier(0.28, 0.84, 0.42, 1) var(--drop-delay, 0ms) both;
+}
+
+@keyframes pin-drop {
+  0%   { transform: translateY(-260px); opacity: 0; }
+  55%  { transform: translateY(0); opacity: 1; }
+  72%  { transform: translateY(-16px); }
+  86%  { transform: translateY(0); }
+  93%  { transform: translateY(-5px); }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+/* A ring that spreads out from the spot where the pin lands */
+.pin-drop::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 41px;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  border: 2px solid rgba(15, 118, 110, 0.85);
+  opacity: 0;
+  animation: pin-ripple 0.8s ease-out calc(var(--drop-delay, 0ms) + 0.6s) both;
+}
+
+@keyframes pin-ripple {
+  0%   { transform: scale(0.4); opacity: 0.9; }
+  100% { transform: scale(3.2); opacity: 0; }
+}
+
+/* A short hop when a pin is selected */
+.pin-bounce {
+  animation: pin-bounce 0.6s ease-out;
+}
+
+@keyframes pin-bounce {
+  0%   { transform: translateY(0); }
+  30%  { transform: translateY(-22px); }
+  55%  { transform: translateY(0); }
+  72%  { transform: translateY(-9px); }
+  100% { transform: translateY(0); }
+}
+
+/* Respect people who turn animations off in their device settings */
+@media (prefers-reduced-motion: reduce) {
+  .pin-drop,
+  .pin-drop::after,
+  .pin-bounce {
+    animation: none !important;
+  }
+}
+
+/* ---------- Accessibility ---------- */
+
+/* A clear outline for keyboard users. Mouse clicks don't trigger it. */
+:where(a, button, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--color-brand-500);
+  outline-offset: 2px;
+}
