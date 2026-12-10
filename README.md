@@ -4,7 +4,7 @@
 
 StayNearby is a frontend-only web app that helps travelers who arrive somewhere unfamiliar, often late at night, find hotels near their current location, see them on a satellite map, and get walking or driving directions.
 
-> Academic project by [Your name], [Matric number], [Department, University].
+> Academic project by [TAOFEEK ABDUS-SOMOD]
 
 ## Features
 
